@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow - Gestão de Projetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>DevFlow</h1>
+        <button id="btnTema" type="button">Ativar Escuro</button>
+    </header>
+
+    <main>
+
+        <!-- Controle de orçamento -->
+        <section class="card" id="painelOrcamento">
+            <h2>Orçamento</h2>
+            <div class="resumo">
+                <p>Limite: <strong id="limiteOrcamento">R$ 0.00</strong></p>
+                <p>Total Alocado: <strong id="totalAlocado">R$ 0.00</strong></p>
+                <p>Saldo Disponível: <strong id="saldoDisponivel">R$ 0.00</strong></p>
+            </div>
+            <div id="tarja" class="tarja">
+                Atenção: o orçamento já passou de 80% do limite!
+            </div>
+        </section>
+
+        <!-- Formulário de cadastro / edição -->
+        <section class="card">
+            <h2 id="tituloForm">Novo Projeto</h2>
+
+            <form id="formProjeto">
+                <input type="hidden" id="projetoId">
+
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" maxlength="20" placeholder="Ex.: PRJ-001" required>
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" maxlength="100" placeholder="Nome do projeto" required>
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" rows="3" placeholder="Descreva o projeto (máx. 140 caracteres)"></textarea>
+                <small id="contador">140 caracteres restantes</small>
+
+                <label for="orcamento">Orçamento (R$)</label>
+                <input type="number" id="orcamento" step="0.01" placeholder="0.00" required>
+
+                <label for="chave">Chave de Acesso</label>
+                <div class="campo-senha">
+                    <input type="password" id="chave" maxlength="50" placeholder="Digite a chave" required>
+                    <button type="button" id="btnOlho" title="Segure para ver a chave">👁</button>
+                </div>
+                <div class="barra-fundo">
+                    <div id="barraForca"></div>
+                </div>
+                <small id="textoForca"></small>
+
+                <div class="botoes-form">
+                    <button type="submit" id="btnSalvar" disabled>Salvar</button>
+                    <button type="button" id="btnCancelar">Limpar</button>
+                </div>
+
+                <p id="mensagem"></p>
+            </form>
+        </section>
+
+        <!-- Pomodoro -->
+        <section class="card">
+            <h2>Foco no Projeto (Pomodoro)</h2>
+
+            <div id="visor">25:00</div>
+
+            <div class="botoes-tempo">
+                <button type="button" class="btn-tempo ativo" data-minutos="25">25 min</button>
+                <button type="button" class="btn-tempo" data-minutos="5">5 min</button>
+                <button type="button" class="btn-tempo" data-minutos="1">1 min (teste)</button>
+            </div>
+
+            <div class="botoes-pomodoro">
+                <button type="button" id="btnIniciar">Iniciar</button>
+                <button type="button" id="btnPausar">Pausar</button>
+                <button type="button" id="btnReiniciar">Reiniciar</button>
+            </div>
+
+            <p>Ciclos concluídos: <strong id="ciclos">0</strong></p>
+        </section>
+
+        <!-- Tabela de projetos -->
+        <section class="card">
+            <h2>Projetos Cadastrados</h2>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Título</th>
+                            <th>Descrição</th>
+                            <th>Orçamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaProjetos"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
