@@ -1,0 +1,335 @@
+/* Estilos do DevFlow */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f8;
+    color: #222;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header {
+    background-color: #1f4e79;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* formulário */
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+}
+
+small.erro {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #1f4e79;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2a6aa3;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+.botoes-form {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+}
+
+#btnCancelar {
+    background-color: #777;
+}
+
+/* campo da senha com o olhinho */
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 45px;
+}
+
+#btnOlho {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    padding: 4px 9px;
+    background-color: transparent;
+    color: #333;
+    font-size: 18px;
+}
+
+/* barra de força da chave */
+.barra-fundo {
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+#barraForca {
+    height: 100%;
+    width: 0;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+#barraForca.fraca {
+    width: 33%;
+    background-color: #e74c3c;
+}
+
+#barraForca.media {
+    width: 66%;
+    background-color: #f39c12;
+}
+
+#barraForca.forte {
+    width: 100%;
+    background-color: #27ae60;
+}
+
+/* mensagens */
+#mensagem {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#mensagem.sucesso {
+    color: #1e8449;
+}
+
+#mensagem.erro {
+    color: #c0392b;
+}
+
+/* orçamento */
+.resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+}
+
+.resumo p {
+    margin: 4px 0;
+}
+
+.tarja {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #fdebd0;
+    border-left: 6px solid #e67e22;
+    color: #7e4a0a;
+    font-weight: bold;
+}
+
+.tarja.visivel {
+    display: block;
+}
+
+/* pomodoro */
+#visor {
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px;
+    background-color: #eef2f7;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.botoes-tempo,
+.botoes-pomodoro {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.btn-tempo {
+    background-color: #888;
+}
+
+.btn-tempo.ativo {
+    background-color: #1f4e79;
+}
+
+/* tabela */
+.tabela-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #eef2f7;
+}
+
+td.acoes {
+    white-space: nowrap;
+}
+
+.btn-editar {
+    background-color: #2e86c1;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.btn-excluir {
+    background-color: #c0392b;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* modo escuro */
+body.modo-escuro {
+    background-color: #1a1a2e;
+    color: #eaeaea;
+}
+
+body.modo-escuro .card {
+    background-color: #25253f;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+body.modo-escuro input[type="text"],
+body.modo-escuro input[type="number"],
+body.modo-escuro input[type="password"],
+body.modo-escuro textarea {
+    background-color: #33334f;
+    color: #eaeaea;
+    border-color: #55557a;
+}
+
+body.modo-escuro small {
+    color: #aaa;
+}
+
+body.modo-escuro small.erro {
+    color: #ff7b6b;
+}
+
+body.modo-escuro #btnOlho {
+    color: #eaeaea;
+}
+
+body.modo-escuro #visor {
+    background-color: #33334f;
+}
+
+body.modo-escuro th {
+    background-color: #33334f;
+}
+
+body.modo-escuro td {
+    border-bottom-color: #44445f;
+}
+
+body.modo-escuro .barra-fundo {
+    background-color: #44445f;
+}
+
+body.modo-escuro #mensagem.sucesso {
+    color: #58d68d;
+}
+
+body.modo-escuro #mensagem.erro {
+    color: #ff7b6b;
+}
+
+/* celular */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    #visor {
+        font-size: 38px;
+    }
+
+    .resumo {
+        flex-direction: column;
+    }
+}
